@@ -1,0 +1,36 @@
+{
+  "order_book": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.120Z"},
+      "market": "KRW-BTC",
+      "timestamp": 1781319600000,
+      "orderbook_units": [
+        {"ask_price": "145010000", "ask_size": "0.41", "bid_price": "145000000", "bid_size": "0.33"},
+        {"ask_price": "145020000", "ask_size": "0.62", "bid_price": "144990000", "bid_size": "0.50"}
+      ]
+    },
+    "expected": {"symbol": "BTC/KRW", "bid": "145000000", "ask": "145010000", "sequence_id": 1781319600000}
+  },
+  "ticker": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.110Z"},
+      "market": "KRW-BTC",
+      "timestamp": 1781319600000,
+      "bid_price": "145000000",
+      "bid_size": "0.33",
+      "ask_price": "145010000",
+      "ask_size": "0.41",
+      "trade_price": "145005000",
+      "acc_trade_volume_24h": "102.1234"
+    },
+    "expected": {"symbol": "BTC/KRW", "bid": "145000000", "ask": "145010000", "last": "145005000"}
+  },
+  "asset_networks": {
+    "raw": {
+      "networks": [
+        {"currency": "BTC", "net_type": "BTC", "deposit_enabled": true, "withdraw_enabled": true, "withdraw_fee": "0.0005", "withdraw_min": "0.001"}
+      ]
+    },
+    "expected": [{"asset": "BTC", "network": "BTC", "withdrawal_fee": "0.0005"}]
+  }
+}

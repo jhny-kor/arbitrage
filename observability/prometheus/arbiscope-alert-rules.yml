@@ -1,0 +1,43 @@
+groups:
+  - name: arbiscope.core
+    rules:
+      - alert: ArbiScopeHealthyExchangeCountLow
+        expr: sum(exchange_up{status="HEALTHY"}) < 4
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Healthy exchange count below MVP floor
+          runbook_url: PROJECT_PRD.md#14
+      - alert: ArbiScopeRedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Redis readiness probe is down
+          runbook_url: ArbiScope_설계문서_v2/references/OBSERVABILITY_SPEC.md#7-헬스--레디니스-api_spec-4-연동
+      - alert: ArbiScopeDatabaseDown
+        expr: db_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Database readiness probe is down
+          runbook_url: ArbiScope_설계문서_v2/references/OBSERVABILITY_SPEC.md#7-헬스--레디니스-api_spec-4-연동
+      - alert: ArbiScopeMarketStaleRatioHigh
+        expr: max(market_stale_ratio) > 0.30
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Market stale ratio is above 30 percent
+          runbook_url: ArbiScope_설계문서_v2/references/OBSERVABILITY_SPEC.md#6-알림-규칙-promql--severity--for
+      - alert: ArbiScopeApiFiveHundredRateHigh
+        expr: sum(rate(api_requests_total{status=~"5.."}[5m])) / sum(rate(api_requests_total[5m])) > 0.02
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: API 5xx rate is above rollback threshold
+          runbook_url: PROJECT_PRD.md#14

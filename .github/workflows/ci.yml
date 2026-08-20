@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --frozen
+      - run: uv run pytest
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run basedpyright
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run build
+
+  safety-defaults:
+    # The read-only posture is a product guarantee, so assert it instead of trusting review.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trading and withdrawal must ship disabled
+        run: |
+          grep -q '^TRADING_ENABLED=false$' .env.example
+          grep -q '^WITHDRAWAL_ENABLED=false$' .env.example
+          grep -q '^EMERGENCY_STOP=true$' .env.example
+          grep -q '^TELEGRAM_ENABLED=false$' .env.example
+          grep -q 'TRADING_ENABLED: "false"' docker-compose.yml
+          grep -q 'WITHDRAWAL_ENABLED: "false"' docker-compose.yml
+          grep -q 'EMERGENCY_STOP: "true"' docker-compose.yml
+      - name: Real env file must stay untracked
+        run: git check-ignore -q .env
+# ponytail: secret scanning is GitHub's built-in job — a grep here only yields false positives.

@@ -1,0 +1,78 @@
+{
+  "_capture": {
+    "api": "Korbit API v2",
+    "captured_at": "2026-07-30",
+    "note": "symbol and bid/ask sizes are injected by the collector."
+  },
+  "order_book": {
+    "raw": {
+      "success": true,
+      "data": {
+        "timestamp": 1785365957068,
+        "bids": [
+          {
+            "price": "91606000",
+            "qty": "0.00005706"
+          },
+          {
+            "price": "91604000",
+            "qty": "0.00005706"
+          }
+        ],
+        "asks": [
+          {
+            "price": "91611000",
+            "qty": "0.00006585"
+          },
+          {
+            "price": "91613000",
+            "qty": "0.02188801"
+          }
+        ]
+      },
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.120Z"
+      },
+      "symbol": "btc_krw"
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91606000",
+      "ask": "91611000",
+      "sequence_id": 1785365957068
+    }
+  },
+  "ticker": {
+    "raw": {
+      "success": true,
+      "data": [
+        {
+          "symbol": "btc_krw",
+          "open": "92590000",
+          "high": "92991000",
+          "low": "90872000",
+          "close": "91608000",
+          "prevClose": "92591000",
+          "priceChange": "-983000",
+          "priceChangePercent": "-1.06",
+          "volume": "35.13815654",
+          "quoteVolume": "3224477203.62427",
+          "bestBidPrice": "91606000",
+          "bestAskPrice": "91611000",
+          "lastTradedAt": 1785365839557,
+          "bid_size": "0.00005706",
+          "ask_size": "0.00006585"
+        }
+      ],
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.110Z"
+      }
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91606000",
+      "ask": "91611000",
+      "last": "91608000"
+    }
+  }
+}

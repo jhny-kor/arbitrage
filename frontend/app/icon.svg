@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ArbiScope</title>
+  <rect width="64" height="64" rx="12" fill="#10151d" />
+  <path
+    d="M17 39.5 28.5 20l7.1 12 4.2-7.1L50 42H14l3-2.5Z"
+    fill="none"
+    stroke="#1fd18b"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <circle cx="47" cy="18" r="5" fill="#72a7ff" />
+</svg>

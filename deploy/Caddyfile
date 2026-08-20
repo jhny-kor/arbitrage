@@ -1,0 +1,42 @@
+# ArbiScope reverse proxy.
+#
+# Bound to the Tailscale interface only. With AUTH_MODE=none the app has no login of its own,
+# so this binding IS the access control (references/AUTH_AND_ACCESS.md §2.3). Do not replace
+# the address with :80 or :443 unless AUTH_MODE=token (or higher) is configured first.
+#
+# Usage: caddy run --config deploy/Caddyfile
+# Set ARBISCOPE_HOST to the machine's Tailscale name, e.g. arbiscope.tailnet-xxxx.ts.net
+
+{$ARBISCOPE_HOST:localhost}:8080 {
+	encode zstd gzip
+
+	# WebSocket upgrades for the live market and opportunity streams.
+	@websocket {
+		header Connection *Upgrade*
+		header Upgrade websocket
+	}
+	handle @websocket {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle /ws/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Keep operational surfaces off the proxied path; scrape them locally instead.
+	handle /metrics {
+		respond "not exposed" 404
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	log {
+		output stderr
+		format console
+	}
+}

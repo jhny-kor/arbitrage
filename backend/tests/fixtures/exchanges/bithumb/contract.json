@@ -1,0 +1,81 @@
+{
+  "_capture": {
+    "api": "Bithumb public API v1 (Upbit-compatible)",
+    "captured_at": "2026-07-30",
+    "note": "asset_networks omitted: Bithumb's withdrawal endpoint requires a signed key."
+  },
+  "order_book": {
+    "raw": {
+      "market": "KRW-BTC",
+      "timestamp": 1785365590507,
+      "total_ask_size": 4.5381,
+      "total_bid_size": 0.3421,
+      "orderbook_units": [
+        {
+          "ask_price": 91710000,
+          "bid_price": 91700000,
+          "ask_size": 0.0001,
+          "bid_size": 0.0976
+        },
+        {
+          "ask_price": 91713000,
+          "bid_price": 91699000,
+          "ask_size": 0.0202,
+          "bid_size": 0.0056
+        }
+      ],
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.120Z"
+      }
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91700000",
+      "ask": "91710000",
+      "sequence_id": 1785365590507
+    }
+  },
+  "ticker": {
+    "raw": {
+      "market": "KRW-BTC",
+      "trade_date": "20260729",
+      "trade_time": "225307",
+      "trade_date_kst": "20260730",
+      "trade_time_kst": "075307",
+      "trade_timestamp": 1785397987608,
+      "opening_price": 92112000,
+      "high_price": 92770000,
+      "low_price": 90964000,
+      "trade_price": 91700000,
+      "prev_closing_price": 92144000,
+      "change": "FALL",
+      "change_price": 444000,
+      "change_rate": 0.0048,
+      "signed_change_price": -444000,
+      "signed_change_rate": -0.0048,
+      "trade_volume": 0.00066,
+      "acc_trade_price": 10542799816.97538,
+      "acc_trade_price_24h": 34208199527.92612,
+      "acc_trade_volume": 114.96776388,
+      "acc_trade_volume_24h": 371.98511755,
+      "highest_52_week_price": 179734000,
+      "highest_52_week_date": "2025-10-10",
+      "lowest_52_week_price": 81110000,
+      "lowest_52_week_date": "2026-02-07",
+      "timestamp": 1785397987608,
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.110Z"
+      },
+      "bid_price": 91700000,
+      "bid_size": 0.0976,
+      "ask_price": 91710000,
+      "ask_size": 0.0001
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91700000",
+      "ask": "91710000",
+      "last": "91700000"
+    }
+  }
+}

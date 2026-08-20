@@ -1,0 +1,43 @@
+{
+  "order_book": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.120Z"},
+      "arg": {"instId": "BTC-USDT"},
+      "data": [
+        {
+          "ts": "1781319600000",
+          "seqId": "2002",
+          "bids": [["104260.00", "0.500", "0", "1"], ["104250.00", "0.250", "0", "1"]],
+          "asks": [["104280.50", "0.500", "0", "1"], ["104290.00", "0.250", "0", "1"]]
+        }
+      ]
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104260.00", "ask": "104280.50", "sequence_id": 2002}
+  },
+  "ticker": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.110Z"},
+      "data": [
+        {
+          "instId": "BTC-USDT",
+          "ts": "1781319600000",
+          "bidPx": "104260.00",
+          "bidSz": "0.500",
+          "askPx": "104280.50",
+          "askSz": "0.500",
+          "last": "104270.25",
+          "vol24h": "12345.67"
+        }
+      ]
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104260.00", "ask": "104280.50", "last": "104270.25"}
+  },
+  "asset_networks": {
+    "raw": {
+      "data": [
+        {"ccy": "BTC", "chain": "BTC", "canDep": true, "canWd": true, "minFee": "0.0003", "minWd": "0.001"}
+      ]
+    },
+    "expected": [{"asset": "BTC", "network": "BTC", "withdrawal_fee": "0.0003"}]
+  }
+}

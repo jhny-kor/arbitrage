@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Keeps the read-only market collector running across crashes and reboots.
+
+  The collector has stopped three times during observation runs — twice with no error in the log
+  and once on a full disk — and each outage was only discovered by checking the coverage figure
+  afterwards. KeepAlive turns "it silently stopped days ago" into a short gap.
+
+  Install:
+      cp deploy/com.arbiscope.collector.plist ~/Library/LaunchAgents/
+      launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.arbiscope.collector.plist
+
+  Stop / start / status:
+      launchctl kickstart -k gui/$(id -u)/com.arbiscope.collector   # restart now
+      launchctl bootout gui/$(id -u)/com.arbiscope.collector        # stop and unregister
+      launchctl print gui/$(id -u)/com.arbiscope.collector | head -20
+
+  Safety flags below are the read-only MVP defaults and must stay as they are.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.arbiscope.collector</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/plo/Documents/arbitrage/backend/.venv/bin/uvicorn</string>
+        <string>arbiscope.main:app</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/plo/Documents/arbitrage/backend</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>DATABASE_URL</key>
+        <string>postgresql+asyncpg://arbiscope:arbiscope@127.0.0.1:5432/arbiscope</string>
+        <key>REDIS_URL</key>
+        <string>redis://127.0.0.1:6379/0</string>
+        <key>PUBLIC_MARKET_DATA_ENABLED</key>
+        <string>true</string>
+        <!-- REST only: streaming quadruples row volume without improving a per-minute record. -->
+        <key>PUBLIC_MARKET_WEBSOCKET_ENABLED</key>
+        <string>false</string>
+        <key>PUBLIC_FUNDING_DATA_ENABLED</key>
+        <string>true</string>
+        <key>MIN_HEALTHY_COLLECTORS</key>
+        <string>4</string>
+        <key>AUTH_MODE</key>
+        <string>none</string>
+        <key>PUBLIC_EXPOSURE</key>
+        <string>false</string>
+        <key>TRADING_ENABLED</key>
+        <string>false</string>
+        <key>WITHDRAWAL_ENABLED</key>
+        <string>false</string>
+        <key>EMERGENCY_STOP</key>
+        <string>true</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Postgres and Redis live in Docker Desktop, which starts later than launchd after a
+         reboot. The collector will fail until they are up; this spacing keeps the retries from
+         becoming a hot loop while still recovering within a minute. -->
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <!-- Logs live under ~/Library/Logs, not the repo: launchd cannot open files inside
+         ~/Documents without Full Disk Access, and it fails with EX_CONFIG before exec. -->
+    <key>StandardOutPath</key>
+    <string>/Users/plo/Library/Logs/arbiscope-collector.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/plo/Library/Logs/arbiscope-collector.log</string>
+</dict>
+</plist>

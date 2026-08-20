@@ -1,0 +1,40 @@
+{
+  "order_book": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.120Z"},
+      "symbol": "BTCUSDT",
+      "source_timestamp": "2026-06-13T03:00:00.000Z",
+      "lastUpdateId": 1001,
+      "bids": [["104220.10", "0.382"], ["104219.80", "0.800"]],
+      "asks": [["104221.20", "0.417"], ["104222.00", "0.900"]]
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104220.10", "ask": "104221.20", "sequence_id": 1001}
+  },
+  "ticker": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.110Z"},
+      "symbol": "BTCUSDT",
+      "closeTime": 1781319600000,
+      "bidPrice": "104220.10",
+      "bidQty": "0.382",
+      "askPrice": "104221.20",
+      "askQty": "0.417",
+      "lastPrice": "104220.80",
+      "volume": "12345.67"
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104220.10", "ask": "104221.20", "last": "104220.80"}
+  },
+  "asset_networks": {
+    "raw": {
+      "coins": [
+        {
+          "coin": "BTC",
+          "networkList": [
+            {"network": "BTC", "depositEnable": true, "withdrawEnable": true, "withdrawFee": "0.0002", "withdrawMin": "0.001"}
+          ]
+        }
+      ]
+    },
+    "expected": [{"asset": "BTC", "network": "BTC", "withdrawal_fee": "0.0002"}]
+  }
+}

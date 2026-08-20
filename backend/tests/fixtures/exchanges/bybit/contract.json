@@ -1,0 +1,51 @@
+{
+  "order_book": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.120Z"},
+      "topic": "orderbook.50.BTCUSDT",
+      "ts": 1781319600000,
+      "data": {
+        "s": "BTCUSDT",
+        "u": 3003,
+        "b": [["104210.00", "0.600"], ["104200.00", "0.400"]],
+        "a": [["104250.40", "0.500"], ["104260.00", "0.300"]]
+      }
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104210.00", "ask": "104250.40", "sequence_id": 3003}
+  },
+  "ticker": {
+    "raw": {
+      "_meta": {"received_timestamp": "2026-06-13T03:00:00.110Z"},
+      "time": 1781319600000,
+      "result": {
+        "list": [
+          {
+            "symbol": "BTCUSDT",
+            "bid1Price": "104210.00",
+            "bid1Size": "0.600",
+            "ask1Price": "104250.40",
+            "ask1Size": "0.500",
+            "lastPrice": "104230.20",
+            "volume24h": "12345.67"
+          }
+        ]
+      }
+    },
+    "expected": {"symbol": "BTC/USDT", "bid": "104210.00", "ask": "104250.40", "last": "104230.20"}
+  },
+  "asset_networks": {
+    "raw": {
+      "result": {
+        "coin": [
+          {
+            "coin": "BTC",
+            "chains": [
+              {"chain": "BTC", "chainDeposit": "1", "chainWithdraw": "1", "withdrawFee": "0.0004", "withdrawMin": "0.001"}
+            ]
+          }
+        ]
+      }
+    },
+    "expected": [{"asset": "BTC", "network": "BTC", "withdrawal_fee": "0.0004"}]
+  }
+}

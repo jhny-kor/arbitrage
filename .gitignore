@@ -1,0 +1,24 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.basedpyright/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Long-running collector log (multi-day observation runs)
+*.log
+
+# Agent and tooling artefacts — session traces, hook logs, browser snapshots.
+# Local working state, not part of the project.
+.omc/
+.omx/
+.claude/
+.codegraph
+.playwright-cli/

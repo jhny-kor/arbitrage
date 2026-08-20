@@ -1,0 +1,89 @@
+{
+  "_capture": {
+    "api": "Coinone public API v2",
+    "captured_at": "2026-07-30",
+    "note": "asset_networks omitted: withdrawal info requires a signed key."
+  },
+  "order_book": {
+    "raw": {
+      "result": "success",
+      "error_code": "0",
+      "timestamp": 1785365956742,
+      "id": "1785365956742001",
+      "quote_currency": "KRW",
+      "target_currency": "BTC",
+      "order_book_unit": "0.0",
+      "bids": [
+        {
+          "price": "91610000",
+          "qty": "0.0029"
+        },
+        {
+          "price": "91600000",
+          "qty": "0.04000044"
+        }
+      ],
+      "asks": [
+        {
+          "price": "91650000",
+          "qty": "0.04405435"
+        },
+        {
+          "price": "91660000",
+          "qty": "0.1952704"
+        }
+      ],
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.120Z"
+      }
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91610000",
+      "ask": "91650000",
+      "sequence_id": 1785365956742
+    }
+  },
+  "ticker": {
+    "raw": {
+      "result": "success",
+      "error_code": "0",
+      "server_time": 1785365957144,
+      "tickers": [
+        {
+          "quote_currency": "krw",
+          "target_currency": "btc",
+          "timestamp": 1785365940002,
+          "high": "92980000.0",
+          "low": "90920000.0",
+          "first": "92580000.0",
+          "last": "91610000.0",
+          "quote_volume": "5873837110.117",
+          "target_volume": "63.92468085",
+          "best_asks": [
+            {
+              "price": "91650000.0",
+              "qty": "0.04405435"
+            }
+          ],
+          "best_bids": [
+            {
+              "price": "91610000.0",
+              "qty": "0.0028"
+            }
+          ],
+          "id": "1785365940002001"
+        }
+      ],
+      "_meta": {
+        "received_timestamp": "2026-07-30T00:00:00.110Z"
+      }
+    },
+    "expected": {
+      "symbol": "BTC/KRW",
+      "bid": "91610000.0",
+      "ask": "91650000.0",
+      "last": "91610000.0"
+    }
+  }
+}
